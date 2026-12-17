@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9f8">
+  <meta name="description" content="A source-led SWOT analysis of Haidilao's opportunity to expand its hot pot business in Canada.">
+  <title>Haidilao in Canada | SWOT &amp; Market Entry Recommendation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #351c20;
+      --muted: #765d61;
+      --deep: #fffaf9;
+      --panel: #ffffff;
+      --panel-light: #fff0ef;
+      --line: rgba(151, 29, 47, .16);
+      --gold: #bd2437;
+      --red: #a71f32;
+      --green: #59836a;
+      --blue: #617f8c;
+      --serif: Georgia, "Times New Roman", serif;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 84% 8%, rgba(216, 45, 65, .07), transparent 34rem),
+        radial-gradient(ellipse at 6% 44%, rgba(248, 195, 190, .18), transparent 36rem),
+        var(--deep);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a { color: #a71f32; text-underline-offset: .2em; }
+    a:hover { color: #741827; }
+    img { display: block; max-width: 100%; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 20;
+      top: -5rem;
+      left: 1rem;
+      padding: .7rem 1rem;
+      border-radius: .5rem;
+      background: var(--red);
+      color: #fff;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .site-nav {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 250, 249, .94);
+      backdrop-filter: blur(14px);
+    }
+    .nav-inner {
+      display: flex;
+      width: min(1180px, calc(100% - 2.5rem));
+      min-height: 64px;
+      margin: auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      color: var(--red);
+      font-family: var(--serif);
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+      gap: clamp(.7rem, 2vw, 1.5rem);
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .82rem;
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--red); }
+    main { overflow: clip; }
+    .wrap { width: min(1180px, calc(100% - 2.5rem)); margin-inline: auto; }
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 650px;
+      padding-block: clamp(4.5rem, 10vw, 8rem);
+      align-items: center;
+      grid-template-columns: minmax(0, 1.04fr) minmax(280px, .96fr);
+      gap: clamp(2rem, 6vw, 5rem);
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      top: 12%;
+      right: -15%;
+      width: 65%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(189, 36, 55, .1);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 54px rgba(189, 36, 55, .025), 0 0 0 110px rgba(189, 36, 55, .02);
+    }
+    .eyebrow {
+      margin: 0 0 .9rem;
+      color: var(--red);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, .serif { font-family: var(--serif); }
+    h1 {
+      max-width: 720px;
+      margin-bottom: 1.25rem;
+      font-size: clamp(3.2rem, 7.4vw, 6.6rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+    h1 em { color: var(--red); font-weight: 400; }
+    .hero-title {
+      position: relative;
+      display: block;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+      letter-spacing: inherit;
+      line-height: inherit;
+      text-align: left;
+    }
+    .hero-title__line { display: block; }
+    .hero-title__spark {
+      position: absolute;
+      top: .05em;
+      right: -.56em;
+      color: var(--red);
+      font-family: Arial, sans-serif;
+      font-size: .28em;
+      opacity: .8;
+      transition: transform .3s ease;
+    }
+    .hero-title:hover .hero-title__spark,
+    .hero-title.is-stirred .hero-title__spark { transform: rotate(135deg) scale(1.5); }
+    .hero-title.is-stirring .hero-title__line { animation: title-stir .55s ease; }
+    @keyframes title-stir {
+      0%, 100% { transform: rotate(0) translateY(0); }
+      35% { transform: rotate(-2deg) translateY(-5px); }
+      70% { transform: rotate(1deg) translateY(2px); }
+    }
+    .title-hint { margin: -.65rem 0 1.1rem; color: var(--muted); font-size: .78rem; }
+    .hero-copy {
+      max-width: 620px;
+      color: #624d50;
+      font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    }
+    .hero-meta {
+      display: flex;
+      margin: 1.5rem 0 2rem;
+      flex-wrap: wrap;
+      gap: .55rem;
+    }
+    .chip {
+      padding: .38rem .72rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #674f52;
+      font-size: .74rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      padding: .72rem 1.1rem;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--red);
+      border-radius: 4px;
+      background: var(--red);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #8d1b2c; color: #fff; }
+    .button--quiet { background: #fff; color: var(--red); }
+    .button--quiet:hover { background: #fff0f0; color: var(--red); }
+    .hero-photo {
+      position: relative;
+      min-height: 460px;
+      border: 1px solid rgba(189, 36, 55, .32);
+      border-radius: 48% 48% 4px 4px;
+      overflow: hidden;
+      background: #f3d9d8;
+      box-shadow: 18px 22px 0 rgba(189, 36, 55, .08);
+    }
+    .hero-photo img { width: 100%; height: 100%; min-height: 460px; object-fit: cover; }
+    .photo-label {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      left: 1rem;
+      padding: .75rem 1rem;
+      border: 1px solid rgba(255,255,255,.48);
+      background: rgba(83, 17, 29, .78);
+      color: white;
+      font-size: .78rem;
+      backdrop-filter: blur(8px);
+    }
+    .recommendation-tag {
+      display: inline-flex;
+      margin-top: 1.5rem;
+      padding: .48rem .7rem;
+      align-items: center;
+      gap: .55rem;
+      border: 1px solid rgba(89, 131, 106, .38);
+      color: #426d51;
+      font-size: .78rem;
+    }
+    .recommendation-tag::before {
+      width: .48rem;
+      height: .48rem;
+      border-radius: 50%;
+      background: var(--green);
+      content: "";
+    }
+
+    .section { padding-block: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--line); }
+    .section-heading {
+      display: grid;
+      margin-bottom: 2rem;
+      align-items: end;
+      grid-template-columns: 1fr minmax(240px, 430px);
+      gap: 2rem;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.05;
+    }
+    .section-heading > p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .section-index { display: block; margin-bottom: .65rem; color: var(--gold); font-size: .7rem; font-weight: 800; letter-spacing: .16em; }
+
+    .intro-grid {
+      display: grid;
+      align-items: stretch;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .info-panel {
+      padding: clamp(1.35rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, #fff, #fff8f7);
+      box-shadow: 0 18px 42px rgba(106, 29, 39, .045);
+    }
+    .info-panel h3 { margin-bottom: .75rem; font-family: var(--serif); font-size: 1.55rem; font-weight: 500; }
+    .info-panel p { margin-bottom: .8rem; color: #594548; font-size: .92rem; }
+    .info-panel p:last-child { margin-bottom: 0; }
+    .stat-row { display: grid; margin: 1.2rem 0; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+    .stat {
+      padding: .8rem .75rem;
+      border-top: 2px solid var(--gold);
+      background: #fff0ef;
+    }
+    .stat strong { display: block; color: var(--red); font-family: var(--serif); font-size: 1.65rem; font-weight: 500; line-height: 1.15; }
+    .stat span { color: var(--muted); font-size: .73rem; }
+    .source-note {
+      padding: .7rem .85rem;
+      border-left: 2px solid var(--blue);
+      background: #f0f6f7;
+      color: #455e66 !important;
+      font-size: .78rem !important;
+    }
+    .review-themes {
+      display: grid;
+      margin-top: 1rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .55rem;
+    }
+    .review-theme { padding: .7rem; border: 1px solid var(--line); color: #594548; font-size: .75rem; }
+    .review-theme b { display: block; margin-bottom: .15rem; color: var(--gold); font-size: .78rem; }
+    .photo-strip {
+      display: grid;
+      margin-top: 1rem;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: .7rem;
+    }
+    .photo-strip figure { margin: 0; border: 1px solid var(--line); background: var(--panel); }
+    .photo-strip img { width: 100%; height: 180px; object-fit: cover; }
+    .photo-strip figcaption { padding: .55rem .65rem; color: var(--muted); font-size: .72rem; }
+
+    .swot-intro {
+      display: flex;
+      margin: 0 0 1.4rem;
+      padding: 1rem 1.2rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .swot-intro p { margin: 0; color: #594548; font-size: .88rem; }
+    .factor-key { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .factor-key span { padding: .28rem .55rem; border: 1px solid var(--line); color: var(--muted); font-size: .68rem; white-space: nowrap; }
+    .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .swot-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 18px 42px rgba(106, 29, 39, .045);
+    }
+    .swot-head {
+      display: flex;
+      min-height: 90px;
+      padding: 1.1rem 1.35rem;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      gap: 1rem;
+    }
+    .swot-head h3 { margin: 0; font-family: var(--serif); font-size: 1.7rem; font-weight: 500; }
+    .swot-head p { margin: .15rem 0 0; color: var(--muted); font-size: .73rem; }
+    .swot-letter { color: var(--gold); font-family: var(--serif); font-size: 3rem; line-height: 1; }
+    .swot-card--s .swot-letter, .swot-card--s .factor-tag { color: #a51f32; }
+    .swot-card--w .swot-letter, .swot-card--w .factor-tag { color: #c44a5a; }
+    .swot-card--o .swot-letter, .swot-card--o .factor-tag { color: #8f2434; }
+    .swot-card--t .swot-letter, .swot-card--t .factor-tag { color: #6f1b2b; }
+    .factor-list { margin: 0; padding: 0 1.35rem; list-style: none; }
+    .factor-list li { padding: 1.05rem 0; border-bottom: 1px solid rgba(151, 29, 47, .1); }
+    .factor-list li:last-child { border-bottom: 0; }
+    .factor-title { display: flex; margin-bottom: .3rem; align-items: baseline; gap: .55rem; font-size: .9rem; font-weight: 750; }
+    .factor-tag { color: var(--gold); font-size: .66rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .factor-list p { margin: 0; color: #594548; font-size: .84rem; }
+    .factor-list cite { color: #765d61; font-size: .78rem; font-style: normal; }
+
+    .decision-panel {
+      display: grid;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      align-items: center;
+      grid-template-columns: minmax(180px, .7fr) 1.3fr;
+      gap: 2rem;
+      border: 1px solid rgba(189, 36, 55, .28);
+      background: linear-gradient(120deg, #fff0ef, #fff 62%);
+    }
+    .decision-label { margin: 0 0 .5rem; color: var(--red); font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .decision-title { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 500; line-height: 1.04; }
+    .decision-copy p { margin-bottom: .8rem; color: #594548; font-size: .94rem; }
+    .decision-copy p:last-child { margin-bottom: 0; }
+    .action-grid { display: grid; margin-top: 1rem; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+    .action-card { padding: 1rem; border: 1px solid var(--line); background: #fff; }
+    .action-card span { color: var(--gold); font-size: .68rem; font-weight: 800; letter-spacing: .12em; }
+    .action-card h3 { margin: .35rem 0; font-family: var(--serif); font-size: 1.2rem; font-weight: 500; }
+    .action-card p { margin: 0; color: var(--muted); font-size: .8rem; }
+
+    .references { background: rgba(255, 242, 240, .7); }
+    .reference-note { max-width: 760px; margin: -1rem 0 1.7rem; color: var(--muted); font-size: .84rem; }
+    .reference-list { max-width: 900px; margin: 0; padding-left: 0; list-style: none; }
+    .reference-list li { margin-bottom: 1rem; padding-left: 1.3rem; color: #594548; font-size: .82rem; text-indent: -1.3rem; overflow-wrap: anywhere; }
+    .reference-list em { color: var(--ink); }
+    .reference-list a { color: #a71f32; }
+
+    footer { padding-block: 1.5rem; border-top: 1px solid var(--line); color: #765d61; font-size: .74rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 1rem; }
+
+    @media (max-width: 1000px) {
+      .nav-inner { min-height: initial; padding-block: .6rem; flex-wrap: wrap; }
+      .nav-links { order: 3; width: 100%; max-width: 100%; overflow-x: auto; padding-block: .35rem .1rem; }
+    }
+    @media (max-width: 800px) {
+      .hero { min-height: initial; grid-template-columns: 1fr; }
+      .hero-photo { min-height: 360px; border-radius: 34% 34% 4px 4px; }
+      .hero-photo img { min-height: 360px; max-height: 520px; }
+      .section-heading { grid-template-columns: 1fr; gap: .8rem; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .decision-panel { grid-template-columns: 1fr; gap: 1rem; }
+      .swot-intro { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 620px) {
+      .nav-inner { width: min(100% - 1.5rem, 1180px); min-height: 58px; }
+      .nav-links { width: 100%; max-width: 100%; overflow-x: auto; gap: .9rem; }
+      .nav-links a { font-size: .74rem; white-space: nowrap; }
+      .brand { font-size: .9rem; }
+      .wrap { width: min(100% - 1.5rem, 1180px); }
+      .hero { padding-block: 4rem 3.5rem; gap: 1.7rem; }
+      h1 { font-size: clamp(3rem, 16vw, 5rem); }
+      .hero-photo, .hero-photo img { min-height: 310px; }
+      .swot-grid { grid-template-columns: 1fr; }
+      .review-themes { grid-template-columns: 1fr; }
+      .photo-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+      .photo-strip img { height: 120px; }
+      .photo-strip figcaption { padding: .45rem; font-size: .64rem; }
+      .stat-row { gap: .4rem; }
+      .stat { padding: .65rem .5rem; }
+      .stat strong { font-size: 1.4rem; }
+      .action-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .hero-title__line { animation: none !important; }
+      .hero-title__spark { transition: none; }
+    }
+    @media print {
+      :root { color-scheme: light; }
+      body { background: #fff; color: #161616; font-size: 10pt; }
+      .site-nav, .hero-actions, .skip-link { display: none !important; }
+      .wrap { width: 100%; }
+      .hero { min-height: auto; padding-block: 1rem 2rem; grid-template-columns: 1fr 34%; gap: 1rem; }
+      h1 { font-size: 42pt; }
+      .hero-photo, .hero-photo img { min-height: 220px; }
+      .section { padding-block: 1.5rem; break-inside: avoid; }
+      .info-panel, .swot-card, .action-card, .decision-panel { background: #fff; color: #161616; }
+      .info-panel p, .factor-list p, .decision-copy p, .action-card p, .section-heading > p,
+      .reference-list li, footer, .photo-strip figcaption { color: #333 !important; }
+      .swot-grid, .intro-grid { gap: .5rem; }
+      a { color: #222; }
+      .reference-list a { color: #222; }
+      .reference-list li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top">HAIDILAO <span>/</span> CANADA</a>
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#swot">SWOT</a></li>
+        <li><a href="#recommendation">Recommendation</a></li>
+        <li><a href="#references">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="wrap">
+      <header class="hero" id="top">
+        <div>
+          <p class="eyebrow">BBB4M · Market entry case study</p>
+          <h1>
+            <button class="hero-title" id="title-stir" type="button" aria-describedby="title-stir-hint" aria-pressed="false">
+              <span class="hero-title__line">Haidilao</span>
+              <em class="hero-title__line">in Canada</em>
+              <span class="hero-title__spark" aria-hidden="true">✦</span>
+            </button>
+          </h1>
+          <p class="title-hint" id="title-stir-hint" aria-live="polite">Tap the title to stir up a fresh perspective.</p>
+          <p class="hero-copy">Should the hot pot group open more restaurants in Canada? This SWOT weighs what Haidilao controls against the opportunities and risks in the Canadian market.</p>
+          <div class="hero-meta" aria-label="Analysis scope">
+            <span class="chip">Canada expansion</span>
+            <span class="chip">Evidence-led SWOT</span>
+            <span class="chip">APA 7 references</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button" href="#swot">Explore the analysis <span aria-hidden="true">&nbsp;↓</span></a>
+            <a class="button button--quiet" href="#recommendation">Jump to recommendation</a>
+          </div>
+          <p class="recommendation-tag">Recommendation: expand gradually, not through a rapid rollout</p>
+        </div>
+        <figure class="hero-photo">
+          <img src="images/noodle-performance.png" alt="Haidilao server performing a noodle-pulling demonstration beside diners" fetchpriority="high">
+          <figcaption class="photo-label">A distinctive dining experience can help the brand stand out—but it must also earn repeat visits.</figcaption>
+        </figure>
+      </header>
+    </div>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="section-index">01 / INTRODUCTION</span>
+            <h2 id="overview-title">The company<br>and the market</h2>
+          </div>
+          <p>Haidilao is not entering Canada from zero: the class briefing identifies an existing foothold in Toronto and Vancouver. The strategic question is whether its service model can scale profitably beyond that base.</p>
+        </div>
+        <div class="intro-grid">
+          <article class="info-panel">
+            <p class="eyebrow">About Haidilao</p>
+            <h3>Hospitality built around hot pot</h3>
+            <p>Founded in Sichuan in 1994, Haidilao developed a restaurant proposition that pairs customizable hot pot with attentive, theatrical hospitality. Its model depends on more than the meal: service routines, menu variety, and a memorable in-store experience work together to distinguish the brand (Haidilao International Holding Ltd., n.d.).</p>
+            <p>The group’s interim reporting describes a large, multi-market restaurant business and discusses operating costs and foreign-currency exposure. That scale offers know-how, but group-wide performance alone does not prove that a new Canadian location will be profitable (Haidilao International Holding Ltd., 2025).</p>
+            <div class="photo-strip" aria-label="Haidilao dining photographs supplied with the assignment">
+              <figure>
+                <img src="images/hotpot-platter.png" alt="Hot pot ingredients arranged on a platter" loading="lazy">
+                <figcaption>Ingredient range</figcaption>
+              </figure>
+              <figure>
+                <img src="images/beef-platter.png" alt="Thinly sliced beef ready for hot pot" loading="lazy">
+                <figcaption>Premium ingredients</figcaption>
+              </figure>
+              <figure>
+                <img src="images/dessert.png" alt="A small strawberry dessert served at the restaurant" loading="lazy">
+                <figcaption>Dining details</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="info-panel">
+            <p class="eyebrow">Canada snapshot</p>
+            <h3>A foothold, not yet a verdict</h3>
+            <div class="stat-row" aria-label="Haidilao Canada location count cited in class materials">
+              <div class="stat"><strong>7</strong><span>locations in the class snapshot</span></div>
+              <div class="stat"><strong>4</strong><span>Toronto</span></div>
+              <div class="stat"><strong>3</strong><span>Vancouver</span></div>
+            </div>
+            <p>The course presentation gives a reference count of seven Canadian restaurants—four in Toronto and three in Vancouver (<em>AOL5/6: SWOT analysis</em>, n.d.). Treat this as a classroom snapshot rather than a live store count; confirm current locations before presenting.</p>
+            <p>Customer reviews are useful for spotting experience patterns, but ratings differ by branch and change over time. The themes below are a review-audit framework—not a claimed current average or a substitute for checking recent Yelp reviews.</p>
+            <div class="review-themes" aria-label="Suggested themes for reviewing customer feedback">
+              <div class="review-theme"><b>Experience</b>Service, celebration, and food presentation</div>
+              <div class="review-theme"><b>Value</b>Price relative to portion and occasion</div>
+              <div class="review-theme"><b>Operations</b>Waits, peak-time crowding, and noise</div>
+            </div>
+            <p class="source-note">The course slides flag service and performance, price, opening hours, waits, and crowding as topics to investigate. Confirm which themes recur in recent comments at more than one location and record the access date; Yelp search pages are dynamic, not representative surveys (<em>AOL5/6: SWOT analysis</em>, n.d.; Yelp, n.d.-a, n.d.-b).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="swot" aria-labelledby="swot-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="section-index">02 / SWOT ANALYSIS</span>
+            <h2 id="swot-title">What helps.<br>What holds back.</h2>
+          </div>
+          <p>Each quadrant contains four specific factors. Strengths and weaknesses are internal to Haidilao; opportunities and threats come from the Canadian market and operating environment.</p>
+        </div>
+        <div class="swot-intro">
+          <p><strong>SWOT</strong> organizes internal capabilities and limitations alongside external conditions to focus a strategy on the issues that matter most.</p>
+          <div class="factor-key" aria-label="SWOT factor key">
+            <span>Internal: S + W</span>
+            <span>External: O + T</span>
+            <span>Four points per quadrant</span>
+          </div>
+        </div>
+
+        <div class="swot-grid">
+          <article class="swot-card swot-card--s" aria-labelledby="strengths-title">
+            <header class="swot-head">
+              <div><h3 id="strengths-title">Strengths</h3><p>Internal · Positive capabilities</p></div>
+              <span class="swot-letter" aria-hidden="true">S</span>
+            </header>
+            <ol class="factor-list">
+              <li>
+                <div class="factor-title"><span class="factor-tag">01</span>Service is part of the product</div>
+                <p>Attentive, interactive hospitality and signature in-store moments give customers a reason to choose Haidilao beyond the food itself. This experience can generate word-of-mouth and make the brand easier to remember in a crowded restaurant market (Haidilao International Holding Ltd., n.d.; <em>AOL5/6: SWOT analysis</em>, n.d.).</p>
+              </li>
+              <li>
+                <div class="factor-title"><span class="factor-tag">02</span>Choice and customization</div>
+                <p>Guests can combine broth, ingredients, and dipping sauces to suit different tastes and group preferences. That flexibility supports mixed-diet parties and gives the menu room to adapt without abandoning the hot pot format (Haidilao International Holding Ltd., n.d.).</p>
+              </li>
+              <li>
+                <div class="factor-title"><span class="factor-tag">03</span>Recognizable brand with a local base</div>
+                <p>An established name and existing Toronto–Vancouver presence reduce the uncertainty of entering an entirely unfamiliar market. Current Canadian customers can also provide direct feedback before the company commits to more sites (<em>AOL5/6: SWOT analysis</em>, n.d.; Yelp, n.d.-a, n.d.-b).</p>
+              </li>
+              <li>
+                <div class="factor-title"><span class="factor-tag">04</span>Repeatable operating know-how</div>
+                <p>Experience managing restaurants across markets gives the group processes and brand standards that a new independent operator would need to build. The 2025 interim report provides a basis for assessing the scale and operating model behind that capability (Haidilao International Holding Ltd., 2025).</p>
+              </li>
+            </ol>
+          </article>
+
+          <article class="swot-card swot-card--w" aria-labelledby="weaknesses-title">
+            <header class="swot-head">
+              <div><h3 id="weaknesses-title">Weaknesses</h3><p>Internal · Limitations to improve</p></div>
+              <span class="swot-letter" aria-hidden="true">W</span>
+            </header>
+            <ol class="factor-list">
+              <li>
+                <div class="factor-title"><span class="factor-tag">01</span>Premium price can narrow the audience</div>
+                <p>A full-service, customizable meal can cost more than a quick casual option. If customers do not see the performance and ingredient choice as worth the bill, value concerns can reduce visit frequency; test this against recent, location-specific feedback rather than assuming a single national price perception (Yelp, n.d.-a, n.d.-b).</p>
+              </li>
+              <li>
+                <div class="factor-title"><span class="factor-tag">02</span>Service intensity raises the execution bar</div>
+                <p>High-touch hospitality requires staffing, training, and consistent supervision. If service quality varies by shift or location, the labour used to create differentiation becomes a cost without reliably delivering the expected experience (Haidilao International Holding Ltd., 2025).</p>
+              </li>
+              <li>
+                <div class="factor-title"><span class="factor-tag">03</span>Local relevance must be earned</div>
+                <p>A strong global concept does not automatically translate into broad Canadian awareness. Haidilao must decide which flavours, menu explanations, promotions, and service cues to adapt while preserving the brand’s recognizable core (Haidilao International Holding Ltd., n.d.).</p>
+              </li>
+              <li>
+                <div class="factor-title"><span class="factor-tag">04</span>Complex menus are harder to execute</div>
+                <p>Many broths, sauces, and ingredients create choice but also increase preparation, inventory, and training demands. Weak control of menu complexity can create waste or uneven availability, so new products should be tested before being rolled out widely (Haidilao International Holding Ltd., 2025).</p>
+              </li>
+            </ol>
+          </article>
+
+          <article class="swot-card swot-card--o" aria-labelledby="opportunities-title">
+            <header class="swot-head">
+              <div><h3 id="opportunities-title">Opportunities</h3><p>External · Favourable market openings</p></div>
+              <span class="swot-letter" aria-hidden="true">O</span>
+            </header>
+            <ol class="factor-list">
+              <li>
+                <div class="factor-title"><span class="factor-tag">01</span>Serve a diverse, multi-generational customer base</div>
+                <p>Toronto and Vancouver are diverse urban markets with established Chinese communities and many other potential diners. Haidilao can serve customers seeking familiar hot pot while making the format approachable to first-time guests; demographic data can help choose neighbourhoods, not stereotype individual preferences (Statistics Canada, 2022).</p>
+              </li>
+              <li>
+                <div class="factor-title"><span class="factor-tag">02</span>Localize without losing the core</div>
+                <p>Broth options, portion sizes, mild-to-spicy choices, and clear dietary information can be tested for local fit. A limited, measured menu test is an opportunity to improve access and value while retaining the shared-table experience (Haidilao International Holding Ltd., n.d.).</p>
+              </li>
+              <li>
+                <div class="factor-title"><span class="factor-tag">03</span>Make the occasion easier to plan</div>
+                <p>Online reservations, wait-list updates, digital ordering, and delivery-friendly products could reduce friction outside the restaurant. The best starting point is to pilot digital convenience around existing locations and compare repeat visits and order economics before scaling.</p>
+              </li>
+              <li>
+                <div class="factor-title"><span class="factor-tag">04</span>Build resilient local sourcing</div>
+                <p>Partnerships with Canadian producers and distributors may shorten selected supply routes and support local menu storytelling. A supplier trial should assess food safety, quality consistency, seasonality, and total landed cost—not just the local origin claim (Haidilao International Holding Ltd., 2025).</p>
+              </li>
+            </ol>
+          </article>
+
+          <article class="swot-card swot-card--t" aria-labelledby="threats-title">
+            <header class="swot-head">
+              <div><h3 id="threats-title">Threats</h3><p>External · Risks outside direct control</p></div>
+              <span class="swot-letter" aria-hidden="true">T</span>
+            </header>
+            <ol class="factor-list">
+              <li>
+                <div class="factor-title"><span class="factor-tag">01</span>Established alternatives compete for the same occasion</div>
+                <p>Customers can choose other hot pot restaurants, Asian dining concepts, or lower-cost group meals. Competitors can copy menu ideas, so Haidilao must keep its service experience and overall value distinctive rather than rely on novelty alone (Yelp, n.d.-a, n.d.-b).</p>
+              </li>
+              <li>
+                <div class="factor-title"><span class="factor-tag">02</span>Food, rent, and labour costs can squeeze margins</div>
+                <p>Canadian operating costs and food prices can shift, while a labour-intensive dining model needs enough sales to cover staffing and occupancy. Track local input prices and build conservative break-even scenarios before signing long leases (Statistics Canada, n.d.; Haidilao International Holding Ltd., 2025).</p>
+              </li>
+              <li>
+                <div class="factor-title"><span class="factor-tag">03</span>Food-premises rules require local compliance</div>
+                <p>Restaurants must meet the applicable provincial and municipal food-premises requirements, including safe handling and inspection expectations. Non-compliance can damage customer trust and interrupt operations, so each new location needs a local compliance plan before opening (Government of Ontario, 2017; City of Toronto, n.d.).</p>
+              </li>
+              <li>
+                <div class="factor-title"><span class="factor-tag">04</span>Currency and cross-border supply exposure</div>
+                <p>Exchange-rate movements can change the Canadian-dollar cost of imported inputs and affect translated group results. The company reports foreign-currency exposure; local sourcing and scenario planning can reduce—but not eliminate—this external risk (Haidilao International Holding Ltd., 2025).</p>
+              </li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recommendation" aria-labelledby="recommendation-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="section-index">03 / CONCLUSION</span>
+            <h2 id="recommendation-title">A measured yes</h2>
+          </div>
+          <p>The recommendation follows the balance of the four quadrants: the concept has real differentiation and a foothold, but cost, service complexity, and local fit make rapid expansion unnecessarily risky.</p>
+        </div>
+        <div class="decision-panel">
+          <div>
+            <p class="decision-label">Final recommendation</p>
+            <h3 class="decision-title">Haidilao should expand in Canada—gradually.</h3>
+          </div>
+          <div class="decision-copy">
+            <p>The strongest positives are Haidilao’s distinctive service, customizable product, and existing urban customer base. The strongest negatives are the cost of delivering high-touch service, premium-value concerns, and external pressure from competing restaurants and operating costs.</p>
+            <p>On balance, the positives justify further investment, but not an immediate chain-wide rollout. A staged expansion lets the company use its current Canadian restaurants to validate demand, improve value and local relevance, and protect margins before adding new sites.</p>
+          </div>
+        </div>
+        <div class="action-grid" aria-label="Suggested expansion sequence">
+          <article class="action-card">
+            <span>STEP 01</span>
+            <h3>Learn from current sites</h3>
+            <p>Review recent customer feedback by location and track peak waits, repeat visits, menu demand, and price-value comments.</p>
+          </article>
+          <article class="action-card">
+            <span>STEP 02</span>
+            <h3>Pilot the economics</h3>
+            <p>Test localized menu items, digital wait-list tools, and qualified local suppliers; model rent, staffing, and currency scenarios.</p>
+          </article>
+          <article class="action-card">
+            <span>STEP 03</span>
+            <h3>Scale only when evidence supports it</h3>
+            <p>Set clear profitability, service-quality, and repeat-customer targets before the pilot, then approve new locations only if results meet them.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section references" id="references" aria-labelledby="references-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="section-index">04 / APA 7</span>
+            <h2 id="references-title">References</h2>
+          </div>
+          <p>In-text citations are matched to this reference list. Dynamic review pages should be checked again on the day the assignment is submitted.</p>
+        </div>
+        <p class="reference-note">References are presented in APA 7 style, alphabetized by author, with italicized titles and retrieval dates for changing Yelp search results.</p>
+        <ol class="reference-list">
+          <li><em>AOL5/6: SWOT analysis</em>. (n.d.). [PowerPoint slides]. Business 12 course materials.</li>
+          <li>City of Toronto. (n.d.). <em>Food premises inspection and disclosure system</em>. <a href="https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/food-safety/food-safety-at-home/food-premises-inspection-and-disclosure-system/" target="_blank" rel="noopener noreferrer">https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/food-safety/food-safety-at-home/food-premises-inspection-and-disclosure-system/</a></li>
+          <li>Government of Ontario. (2017). <em>Food premises (Ontario Regulation 493/17)</em>. <a href="https://www.ontario.ca/laws/regulation/170493" target="_blank" rel="noopener noreferrer">https://www.ontario.ca/laws/regulation/170493</a></li>
+          <li>Haidilao International Holding Ltd. (n.d.). <em>Haidilao official website</em>. <a href="https://www.haidilao.com/" target="_blank" rel="noopener noreferrer">https://www.haidilao.com/</a></li>
+          <li>Haidilao International Holding Ltd. (2025). <em>Interim report 2025</em>. <a href="https://website.hdlcdns.com/website/file/65bfe5ecbf064f858f1639362a9c92a2" target="_blank" rel="noopener noreferrer">https://website.hdlcdns.com/website/file/65bfe5ecbf064f858f1639362a9c92a2</a></li>
+          <li>Statistics Canada. (2022). <em>Census profile, 2021 Census of Population: Toronto, City (Census subdivision), Ontario</em>. <a href="https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/page.cfm?Lang=E&amp;SearchText=Toronto&amp;DGUIDlist=2021A00053520005&amp;GENDERlist=1,2,3&amp;STATISTIClist=1&amp;HEADERlist=0" target="_blank" rel="noopener noreferrer">https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/page.cfm?Lang=E&amp;SearchText=Toronto&amp;DGUIDlist=2021A00053520005&amp;GENDERlist=1,2,3&amp;STATISTIClist=1&amp;HEADERlist=0</a></li>
+          <li>Statistics Canada. (n.d.). <em>Consumer Price Index</em>. <a href="https://www.statcan.gc.ca/en/subjects-start/prices_and_price_indexes/consumer_price_indexes" target="_blank" rel="noopener noreferrer">https://www.statcan.gc.ca/en/subjects-start/prices_and_price_indexes/consumer_price_indexes</a></li>
+          <li>Yelp. (n.d.-a). <em>Haidilao search results in Toronto, ON</em>. Retrieved December 17, 2026, from <a href="https://www.yelp.com/search?find_desc=Haidilao&amp;find_loc=Toronto%2C+ON" target="_blank" rel="noopener noreferrer">https://www.yelp.com/search?find_desc=Haidilao&amp;find_loc=Toronto%2C+ON</a></li>
+          <li>Yelp. (n.d.-b). <em>Haidilao search results in Vancouver, BC</em>. Retrieved December 17, 2026, from <a href="https://www.yelp.com/search?find_desc=Haidilao&amp;find_loc=Vancouver%2C+British+Columbia%2C+Canada" target="_blank" rel="noopener noreferrer">https://www.yelp.com/search?find_desc=Haidilao&amp;find_loc=Vancouver%2C+British+Columbia%2C+Canada</a></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Haidilao in Canada · SWOT market-entry analysis</span>
+      <span>Prepared for Business 12 · APA 7</span>
+    </div>
+  </footer>
+  <script>
+    const titleStirButton = document.querySelector("#title-stir");
+    const titleStirHint = document.querySelector("#title-stir-hint");
+    const stirMessages = [
+      "First dip: uncover Haidilao's strengths.",
+      "Add a little spice: explore Canada's opportunities.",
+      "Balance the broth: weigh every SWOT factor.",
+      "Ready to serve? Jump to the recommendation."
+    ];
+    let stirMessageIndex = -1;
+    titleStirButton.addEventListener("click", () => {
+      stirMessageIndex = (stirMessageIndex + 1) % stirMessages.length;
+      titleStirHint.textContent = stirMessages[stirMessageIndex];
+      titleStirButton.setAttribute("aria-pressed", String(stirMessageIndex % 2 === 0));
+      titleStirButton.classList.toggle("is-stirred");
+      titleStirButton.classList.remove("is-stirring");
+      void titleStirButton.offsetWidth;
+      titleStirButton.classList.add("is-stirring");
+    });
+  </script>
+</body>
+</html>
